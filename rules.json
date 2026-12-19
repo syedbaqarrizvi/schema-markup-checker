@@ -1,0 +1,157 @@
+{
+  "_about": "Required and recommended properties for Google rich results, based on Google Search Central structured data documentation. 'a|b' means at least one of. Dotted paths look inside nested objects. Update this file when Google changes its documentation.",
+  "types": {
+    "Article": {
+      "aliases": ["NewsArticle", "BlogPosting", "TechArticle", "Report"],
+      "feature": "Article",
+      "required": [],
+      "recommended": ["headline", "image", "datePublished", "dateModified", "author"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/article"
+    },
+    "Product": {
+      "aliases": ["ProductGroup"],
+      "feature": "Product snippet",
+      "required": ["name", "offers|review|aggregateRating"],
+      "recommended": ["image", "description", "brand", "sku"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/product-snippet"
+    },
+    "Offer": {
+      "aliases": ["AggregateOffer"],
+      "feature": "Product offer",
+      "required": [],
+      "recommended": ["price|lowPrice", "priceCurrency", "availability"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/merchant-listing"
+    },
+    "BreadcrumbList": {
+      "aliases": [],
+      "feature": "Breadcrumb",
+      "required": ["itemListElement"],
+      "recommended": [],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
+    },
+    "ListItem": {
+      "aliases": [],
+      "feature": "Breadcrumb item",
+      "required": ["position", "name|item.name"],
+      "recommended": ["item"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/breadcrumb"
+    },
+    "FAQPage": {
+      "aliases": [],
+      "feature": "FAQ",
+      "required": ["mainEntity"],
+      "recommended": [],
+      "note": "Since August 2023 Google shows FAQ rich results only for well-known, authoritative government and health websites. The markup can still help other search and AI systems understand the page.",
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/faqpage"
+    },
+    "Question": {
+      "aliases": [],
+      "feature": "FAQ question",
+      "required": ["name", "acceptedAnswer"],
+      "recommended": [],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/faqpage"
+    },
+    "Answer": {
+      "aliases": [],
+      "feature": "FAQ answer",
+      "required": ["text"],
+      "recommended": [],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/faqpage"
+    },
+    "Event": {
+      "aliases": ["MusicEvent", "BusinessEvent", "SportsEvent", "EducationEvent", "Festival", "TheaterEvent", "ExhibitionEvent"],
+      "feature": "Event",
+      "required": ["name", "startDate", "location"],
+      "recommended": ["description", "endDate", "image", "offers", "organizer", "eventStatus", "performer"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/event"
+    },
+    "Recipe": {
+      "aliases": [],
+      "feature": "Recipe",
+      "required": ["name", "image"],
+      "recommended": ["author", "datePublished", "description", "recipeIngredient", "recipeInstructions", "totalTime", "recipeYield", "nutrition.calories", "aggregateRating"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/recipe"
+    },
+    "JobPosting": {
+      "aliases": [],
+      "feature": "Job posting",
+      "required": ["title", "description", "datePosted", "hiringOrganization", "jobLocation|applicantLocationRequirements"],
+      "recommended": ["validThrough", "baseSalary", "employmentType", "identifier", "directApply"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/job-posting"
+    },
+    "LocalBusiness": {
+      "aliases": ["Restaurant", "FoodEstablishment", "Store", "Dentist", "MedicalBusiness", "MedicalClinic", "LegalService", "Attorney", "RealEstateAgent", "AutomotiveBusiness", "AutoRepair", "HealthAndBeautySalon", "BeautySalon", "Hotel", "LodgingBusiness", "ProfessionalService", "HomeAndConstructionBusiness", "FinancialService", "TravelAgency", "SportsActivityLocation", "ExerciseGym"],
+      "feature": "Local business",
+      "required": ["name", "address"],
+      "recommended": ["telephone", "url", "geo", "openingHoursSpecification", "priceRange", "image"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/local-business"
+    },
+    "Organization": {
+      "aliases": ["Corporation", "NGO", "EducationalOrganization", "OnlineStore", "OnlineBusiness", "NewsMediaOrganization"],
+      "feature": "Organization",
+      "required": [],
+      "recommended": ["name", "url", "logo", "sameAs"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/organization"
+    },
+    "VideoObject": {
+      "aliases": [],
+      "feature": "Video",
+      "required": ["name", "thumbnailUrl", "uploadDate"],
+      "recommended": ["description", "duration", "contentUrl|embedUrl"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/video"
+    },
+    "Review": {
+      "aliases": ["CriticReview", "EmployerReview"],
+      "feature": "Review snippet",
+      "required": ["author", "reviewRating"],
+      "recommended": ["itemReviewed", "datePublished"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+    },
+    "Rating": {
+      "aliases": [],
+      "feature": "Review rating",
+      "required": ["ratingValue"],
+      "recommended": ["bestRating"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+    },
+    "AggregateRating": {
+      "aliases": [],
+      "feature": "Review snippet",
+      "required": ["ratingValue", "ratingCount|reviewCount"],
+      "recommended": ["bestRating"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/review-snippet"
+    },
+    "SoftwareApplication": {
+      "aliases": ["MobileApplication", "WebApplication", "VideoGame"],
+      "feature": "Software app",
+      "required": ["name", "offers.price", "aggregateRating|review"],
+      "recommended": ["applicationCategory", "operatingSystem"],
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/software-app"
+    },
+    "HowTo": {
+      "aliases": [],
+      "feature": "How-to",
+      "required": [],
+      "recommended": [],
+      "note": "Google deprecated how-to rich results in September 2023. The markup is harmless but no longer shows as a rich result.",
+      "docs": "https://developers.google.com/search/docs/appearance/structured-data/search-gallery"
+    },
+    "Person": {
+      "aliases": [],
+      "feature": "Person",
+      "required": [],
+      "recommended": ["name"],
+      "docs": "https://schema.org/Person"
+    },
+    "WebSite": {
+      "aliases": [],
+      "feature": "Site name",
+      "required": [],
+      "recommended": ["name", "url"],
+      "docs": "https://developers.google.com/search/docs/appearance/site-names"
+    }
+  },
+  "components": ["Offer", "ListItem", "Question", "Answer", "Review", "Rating", "AggregateRating"],
+  "date_fields": ["datePublished", "dateModified", "dateCreated", "uploadDate", "startDate", "endDate", "datePosted", "validThrough", "priceValidUntil"],
+  "url_fields": ["url", "image", "logo", "thumbnailUrl", "contentUrl", "embedUrl", "sameAs", "item", "mainEntityOfPage"]
+}
