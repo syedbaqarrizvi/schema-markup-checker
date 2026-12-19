@@ -265,9 +265,13 @@ class Validator:
         node_types = _types_of(node)
         label = node_types[0] if node_types else (path[-1] if path else "item")
         here = " > ".join(path + [label]) if path else label
+        checked: set[str] = set()
         for t in node_types:
             types.append(t)
             canon = self.rules["alias"].get(t)
+            if canon in checked:
+                continue
+            checked.add(canon)
             # Rich-result rules apply to the page's main items and their parts (offers,
             # ratings, breadcrumb items, FAQ questions). A nested reference such as an
             # author's employer is not judged as a rich result of its own.

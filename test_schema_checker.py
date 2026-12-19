@@ -137,6 +137,11 @@ class ValidateTests(unittest.TestCase):
         self.assertEqual(r.warnings, 0, msgs(r))
         self.assertIn("NewsArticle", r.types)
 
+    def test_multiple_types_same_rule_reported_once(self):
+        data = {"@context": "https://schema.org", "@type": ["LocalBusiness", "Dentist"], "name": "Smile"}
+        r = sc.check_html("t", page(json.dumps(data)))
+        self.assertEqual(sum(1 for m in msgs(r, "error") if '"address"' in m), 1)
+
     def test_no_markup(self):
         r = sc.check_html("t", "<html><body>Hello</body></html>")
         self.assertEqual(r.types, [])
